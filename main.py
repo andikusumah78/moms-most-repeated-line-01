@@ -14,6 +14,7 @@ import os
 LINE = "Makan dulu, nanti nasinya dingin, habis itu cuci piring, jangan main HP terus, mama capek ngomong seribu kali."
 
 DETAIL_WORDS = ("makan", "nasi", "piring", "HP", "mama")
+DINNER_MOMENT_WORDS = ("makan", "nasi", "piring")
 
 
 def validate(line):
@@ -39,6 +40,8 @@ def validate(line):
         raise ValueError("entry must be mom's own line")
     if not any(word.lower() in lowered for word in DETAIL_WORDS):
         raise ValueError("entry must name one exact dinner-table detail")
+    if not any(word in lowered for word in DINNER_MOMENT_WORDS):
+        raise ValueError("entry must be tied to the dinner-table moment")
     return line
 
 
